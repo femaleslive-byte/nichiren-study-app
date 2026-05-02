@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study app for Basic Terminology, Doctrine & Practice of Nichiren Shoshu Buddhism">
+    <title>True Buddhism Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="logo" onclick="navigateTo('home')">
+                <span class="logo-icon">☸</span>
+                <span class="logo-text">True Buddhism Study</span>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn" data-section="home" onclick="navigateTo('home')">Home</button>
+                <button class="nav-btn" data-section="history" onclick="navigateTo('history')">History</button>
+                <button class="nav-btn" data-section="terminology" onclick="navigateTo('terminology')">Terminology</button>
+                <button class="nav-btn" data-section="doctrine" onclick="navigateTo('doctrine')">Doctrine & Practice</button>
+                <button class="nav-btn" data-section="temples" onclick="navigateTo('temples')">Temples</button>
+                <button class="nav-btn" data-section="progress" onclick="navigateTo('progress')">My Progress</button>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <nav class="mobile-nav" id="mobileNav">
+            <button class="nav-btn" data-section="home" onclick="navigateTo('home'); toggleMobileMenu()">Home</button>
+            <button class="nav-btn" data-section="history" onclick="navigateTo('history'); toggleMobileMenu()">History</button>
+            <button class="nav-btn" data-section="terminology" onclick="navigateTo('terminology'); toggleMobileMenu()">Terminology</button>
+            <button class="nav-btn" data-section="doctrine" onclick="navigateTo('doctrine'); toggleMobileMenu()">Doctrine & Practice</button>
+            <button class="nav-btn" data-section="temples" onclick="navigateTo('temples'); toggleMobileMenu()">Temples</button>
+            <button class="nav-btn" data-section="progress" onclick="navigateTo('progress'); toggleMobileMenu()">My Progress</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+        <!-- HOME -->
+        <section id="section-home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to<br><span class="highlight">True Buddhism Study</span></h1>
+                    <p class="hero-subtitle">Learn the Basic Terminology, Doctrine & Practice of Nichiren Shoshu Buddhism through video lessons and interactive quizzes.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" onclick="navigateTo('history')">Start Learning</button>
+                        <button class="btn btn-outline btn-lg" onclick="navigateTo('progress')">View Progress</button>
+                    </div>
+                </div>
+                <div class="hero-stats" id="heroStats">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="home-sections">
+                <div class="home-card" onclick="navigateTo('history')">
+                    <div class="home-card-icon">📜</div>
+                    <h3>History of Buddhism</h3>
+                    <p>Explore the origins and history of Buddhism in one comprehensive video lesson.</p>
+                    <span class="home-card-count">1 Video</span>
+                </div>
+                <div class="home-card" onclick="navigateTo('terminology')">
+                    <div class="home-card-icon">📖</div>
+                    <h3>Basic Terminology</h3>
+                    <p>Learn 135 essential terms of Nichiren Shoshu Buddhism across 11 video lessons.</p>
+                    <span class="home-card-count">11 Videos</span>
+                </div>
+                <div class="home-card" onclick="navigateTo('doctrine')">
+                    <div class="home-card-icon">🪷</div>
+                    <h3>Doctrine & Practice</h3>
+                    <p>Study 67 chapters covering the complete doctrine and practice of Nichiren Shoshu.</p>
+                    <span class="home-card-count">67 Videos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="section-history" class="section">
+            <div class="section-header">
+                <h2>📜 History of Buddhism</h2>
+                <p>Begin your study with a comprehensive overview of the history of Buddhism.</p>
+            </div>
+            <div class="video-list" id="historyList">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- TERMINOLOGY -->
+        <section id="section-terminology" class="section">
+            <div class="section-header">
+                <h2>📖 Basic Terminology of Nichiren Shoshu</h2>
+                <p>Learn the essential terms and concepts. Each video covers a group of related terms.</p>
+            </div>
+            <div class="video-list" id="terminologyList">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- DOCTRINE -->
+        <section id="section-doctrine" class="section">
+            <div class="section-header">
+                <h2>🪷 Doctrine & Practice of Nichiren Shoshu</h2>
+                <p>Study the complete doctrine and practice, chapter by chapter.</p>
+            </div>
+            <div class="video-list" id="doctrineList">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- VIDEO PLAYER VIEW -->
+        <section id="section-player" class="section">
+            <div class="player-container">
+                <button class="btn btn-back" onclick="goBack()">← Back</button>
+                <h2 id="playerTitle" class="player-title"></h2>
+                <div class="video-wrapper">
+                    <iframe id="videoFrame" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="player-topics" id="playerTopics">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="quiz-section" id="quizSection">
+                    <div class="quiz-header">
+                        <h3>📝 Quiz Time!</h3>
+                        <p>Test your understanding of this lesson.</p>
+                    </div>
+                    <div id="quizContainer">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEMPLES -->
+        <section id="section-temples" class="section">
+            <div class="section-header">
+                <h2>🏯 Nichiren Shoshu Temples</h2>
+                <p>Find a Nichiren Shoshu Temple near you.</p>
+            </div>
+            <div class="temple-grid" id="templeGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- PROGRESS -->
+        <section id="section-progress" class="section">
+            <div class="section-header">
+                <h2>🏆 My Progress</h2>
+                <p>Track your study journey and achievements.</p>
+            </div>
+            <div class="progress-dashboard" id="progressDashboard">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <p>True Buddhism Study — Based on the teachings of Nichiren Shoshu</p>
+            <p class="footer-link">Videos by <a href="https://www.youtube.com/@TrueBuddhism" target="_blank" rel="noopener">True Buddhism</a> · Temples at <a href="https://www.nst.org" target="_blank" rel="noopener">NST.org</a></p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
